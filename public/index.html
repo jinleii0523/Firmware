@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit42-FirmwareX — Automated IoT Firmware Analysis Engine</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">U42</div>
+      <div>
+        <div class="brand-title">Unit42-FirmwareX</div>
+        <div class="brand-sub">Automated IoT / Embedded Firmware Attack Surface &amp; Vulnerability Analysis Engine</div>
+      </div>
+    </div>
+
+    <div class="guardrail-pills">
+      <span class="pill pill-safe" title="SC-1.1 / SC-1.2 Enforced">SANDBOX: ZERO EGRESS</span>
+      <span class="pill pill-info" title="SC-3.1 Redaction Active">REDACTION: FINGERPRINT ONLY</span>
+      <span class="pill pill-warn" title="Section 4.3 Non-Weaponised">DIAGNOSTIC ONLY</span>
+    </div>
+
+    <div class="upload-controls">
+      <select id="fixtureSelect" class="select-input" aria-label="Select open-source fixture">
+        <option value="">Load open-source fixture...</option>
+      </select>
+      <button id="runFixtureBtn" class="btn btn-primary">Run Fixture</button>
+      <label class="btn btn-secondary upload-label">
+        Upload .bin/.img
+        <input id="fileInput" type="file" accept=".bin,.img,.fw,.tar,.gz,.cpio" hidden />
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span>Analyzed Images</span>
+        <button id="refreshListBtn" class="icon-btn" title="Refresh list">↻</button>
+      </div>
+      <div id="firmwareList" class="firmware-list"></div>
+    </aside>
+
+    <section class="workspace">
+      <div id="emptyState" class="empty-state">
+        <h2>Select or Upload a Firmware Image</h2>
+        <p>Run an open-source IoT firmware fixture from the top bar or upload a raw <code>.bin</code>/<code>.img</code> to inspect its unpacked rootfs, ELF hardening matrix, interactive CFG, taint-to-sink findings, and redacted secrets.</p>
+      </div>
+
+      <div id="firmwareDetail" class="hidden">
+        <div class="detail-header">
+          <div>
+            <h1 id="fwTitle">—</h1>
+            <div id="fwMeta" class="meta-line"></div>
+          </div>
+          <div class="header-actions">
+            <a id="downloadReportLink" class="btn btn-secondary" target="_blank">Export JSON Report</a>
+          </div>
+        </div>
+
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="overview">Overview &amp; Entropy</button>
+          <button class="tab" data-tab="filesystem">File-Tree Viewer</button>
+          <button class="tab" data-tab="matrix">Mitigation Matrix</button>
+          <button class="tab" data-tab="cfg">CFG Visualiser</button>
+          <button class="tab" data-tab="findings">Crash &amp; Finding Log</button>
+          <button class="tab" data-tab="containment">Containment, OTel &amp; Audit</button>
+        </nav>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div id="tab-overview" class="tab-panel active">
+          <div class="kpi-grid" id="kpiGrid"></div>
+          <div class="two-col">
+            <div class="card">
+              <h3>Container &amp; Emulation Summary</h3>
+              <div id="emulationSummary"></div>
+            </div>
+            <div class="card">
+              <h3>Shannon Entropy Profile (Firmware Slices)</h3>
+              <div id="entropyChart" class="entropy-chart"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: FILE TREE -->
+        <div id="tab-filesystem" class="tab-panel">
+          <div class="toolbar">
+            <input id="fileSearchInput" class="text-input" placeholder="Filter files by path or ELF..." />
+            <span id="fileCountBadge" class="muted"></span>
+          </div>
+          <div class="two-col-wide">
+            <div class="card tree-card">
+              <h3>Reconstructed Root Filesystem</h3>
+              <div id="fileTreeContainer" class="file-tree"></div>
+            </div>
+            <div class="card">
+              <h3>File Metadata &amp; Hash Inspector</h3>
+              <div id="fileInspector" class="inspector-empty">Select a file from the tree to inspect SHA-256, permissions, and entropy.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: MITIGATION MATRIX -->
+        <div id="tab-matrix" class="tab-panel">
+          <div class="toolbar">
+            <input id="matrixSearchInput" class="text-input" placeholder="Filter binaries by path or arch..." />
+            <select id="matrixSortSelect" class="select-input">
+              <option value="risk_desc">Sort: Highest Risk</option>
+              <option value="path_asc">Sort: Path A-Z</option>
+            </select>
+          </div>
+          <div class="card table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Binary</th>
+                  <th>Arch</th>
+                  <th>Bits/Endian</th>
+                  <th>NX</th>
+                  <th>PIE</th>
+                  <th>RELRO</th>
+                  <th>Canary</th>
+                  <th>FORTIFY</th>
+                  <th>Stripped</th>
+                  <th>Banned Calls</th>
+                  <th>Risk</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4: INTERACTIVE CFG -->
+        <div id="tab-cfg" class="tab-panel">
+          <div class="toolbar">
+            <select id="cfgBinarySelect" class="select-input"></select>
+            <select id="cfgFuncSelect" class="select-input"></select>
+            <span class="muted">Click any basic block node to inspect assembly &amp; taint state</span>
+          </div>
+          <div class="two-col-wide">
+            <div class="card cfg-canvas-wrap">
+              <svg id="cfgSvg" class="cfg-svg" viewBox="0 0 840 540"></svg>
+            </div>
+            <div class="card">
+              <h3>Basic Block &amp; Taint Inspector</h3>
+              <div id="cfgBlockInspector" class="inspector-empty">Select a basic block in the CFG.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: CRASH & FINDING LOG -->
+        <div id="tab-findings" class="tab-panel">
+          <div class="toolbar">
+            <select id="filterRisk" class="select-input">
+              <option value="">All Risks</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <select id="filterCategory" class="select-input">
+              <option value="">All Categories</option>
+              <option value="memory_corruption">memory_corruption</option>
+              <option value="command_injection">command_injection</option>
+              <option value="hardcoded_secret">hardcoded_secret</option>
+              <option value="weak_crypto">weak_crypto</option>
+              <option value="missing_mitigation">missing_mitigation</option>
+            </select>
+            <input id="filterCwe" class="text-input" placeholder="Filter CWE (e.g. CWE-120)" />
+          </div>
+          <div class="two-col-wide">
+            <div class="card table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Risk</th>
+                    <th>CWE</th>
+                    <th>Binary</th>
+                    <th>Sink / Source</th>
+                    <th>Conf.</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="findingsBody"></tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h3>Finding, Crash State &amp; Redaction Detail</h3>
+              <div id="findingInspector" class="inspector-empty">Select a finding to view tainted path, non-weaponised crash registers, and redacted evidence.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: CONTAINMENT, OTEL & AUDIT -->
+        <div id="tab-containment" class="tab-panel">
+          <div class="two-col">
+            <div class="card">
+              <h3>OpenTelemetry Job Trace Spans</h3>
+              <div id="otelSpansContainer"></div>
+            </div>
+            <div class="card">
+              <div class="toolbar">
+                <h3 style="margin:0">Immutable Hash-Chained Audit Log</h3>
+                <button id="verifyAuditBtn" class="btn btn-secondary">Verify Chain</button>
+              </div>
+              <div id="auditVerifyBanner" class="muted" style="margin-bottom:8px;"></div>
+              <div id="auditLogContainer" class="audit-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

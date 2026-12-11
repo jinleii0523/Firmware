@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unit42.paloaltonetworks.com/firmwarex/finding.schema.json",
+  "title": "Unit42-FirmwareX Finding & Flaw Reporting Schema",
+  "description": "Normalised schema for static, dynamic, symbolic/taint, fuzzing, and secret/crypto findings. Crash state is diagnostic only; no exploit artefacts are stored.",
+  "type": "object",
+  "required": [
+    "vulnerability_id",
+    "firmware_id",
+    "binary",
+    "architecture",
+    "category",
+    "cwe",
+    "address",
+    "sink",
+    "source",
+    "tainted_path",
+    "crash_state",
+    "risk_rating",
+    "confidence",
+    "evidence_ref",
+    "redacted",
+    "status",
+    "detected_at"
+  ],
+  "properties": {
+    "vulnerability_id": { "type": "string", "format": "uuid" },
+    "firmware_id": { "type": "string", "format": "uuid" },
+    "binary": { "type": "string" },
+    "architecture": {
+      "type": "string",
+      "enum": ["ARM32", "ARM64", "MIPS", "MIPSEL", "x86_64"]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "memory_corruption",
+        "hardcoded_secret",
+        "weak_crypto",
+        "missing_mitigation",
+        "command_injection"
+      ]
+    },
+    "cwe": { "type": "string", "pattern": "^CWE-[0-9]+$" },
+    "address": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+    "sink": { "type": ["string", "null"] },
+    "source": { "type": ["string", "null"] },
+    "tainted_path": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" }
+    },
+    "crash_state": {
+      "type": "object",
+      "required": ["fault_address", "registers", "overflow_offset", "stack_hash"],
+      "properties": {
+        "fault_address": { "type": ["string", "null"] },
+        "registers": { "type": ["object", "null"] },
+        "overflow_offset": { "type": ["integer", "null"] },
+        "stack_hash": { "type": ["string", "null"] }
+      }
+    },
+    "risk_rating": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low", "info"]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["confirmed", "probable", "heuristic"]
+    },
+    "evidence_ref": { "type": "string" },
+    "redacted": { "type": "boolean" },
+    "status": {
+      "type": "string",
+      "enum": ["new", "triaged", "validated", "false_positive"]
+    },
+    "detected_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": true
+}

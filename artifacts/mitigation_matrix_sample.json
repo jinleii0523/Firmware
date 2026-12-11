@@ -1,0 +1,45 @@
+{
+  "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+  "filename": "openwrt-ar71xx-mips-router.bin",
+  "binaries": [
+    {
+      "path": "/bin/busybox",
+      "architecture": "MIPS",
+      "endianness": "big",
+      "bits": 32,
+      "nx": true,
+      "pie": true,
+      "relro": "full",
+      "stack_canary": true,
+      "fortify": true,
+      "stripped": false,
+      "risk_score": 4
+    },
+    {
+      "path": "/bin/httpd",
+      "architecture": "MIPS",
+      "endianness": "big",
+      "bits": 32,
+      "nx": true,
+      "pie": false,
+      "relro": "partial",
+      "stack_canary": false,
+      "fortify": false,
+      "stripped": true,
+      "risk_score": 59
+    },
+    {
+      "path": "/usr/sbin/miniupnpd",
+      "architecture": "MIPS",
+      "endianness": "big",
+      "bits": 32,
+      "nx": false,
+      "pie": false,
+      "relro": "none",
+      "stack_canary": false,
+      "fortify": false,
+      "stripped": true,
+      "risk_score": 88
+    }
+  ]
+}

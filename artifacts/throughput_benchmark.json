@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-10T20:38:00.416Z",
+  "fixtures_tested": 4,
+  "unpack_success_rate": 1,
+  "audit_chain": {
+    "valid": true,
+    "total_entries": 16,
+    "head_hash": "be41ece95ad64be1558a6e5e68d7f5431b762a243cbf250d6a6c02cc1050a4c6"
+  },
+  "runs": [
+    {
+      "filename": "openwrt-ar71xx-mips-router.bin",
+      "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+      "architecture": "MIPS",
+      "container_format": "uImage+gzip",
+      "detected_filesystems": [
+        "SquashFS",
+        "cpio"
+      ],
+      "total_files": 11,
+      "elf_count": 3,
+      "total_findings": 19,
+      "redacted_secrets_count": 6,
+      "duration_ms": 187
+    },
+    {
+      "filename": "ipcam-hi3518-arm32.bin",
+      "firmware_id": "76e2ae13-6e54-4dcf-b54e-f552cb5058c6",
+      "architecture": "ARM32",
+      "container_format": "TRX+gzip",
+      "detected_filesystems": [
+        "tar"
+      ],
+      "total_files": 7,
+      "elf_count": 2,
+      "total_findings": 19,
+      "redacted_secrets_count": 2,
+      "duration_ms": 72
+    },
+    {
+      "filename": "edge-gateway-arm64.bin",
+      "firmware_id": "145e8969-94a9-4c4c-b628-31d40fd70705",
+      "architecture": "ARM64",
+      "container_format": "gzip",
+      "detected_filesystems": [
+        "SquashFS",
+        "cpio"
+      ],
+      "total_files": 5,
+      "elf_count": 1,
+      "total_findings": 5,
+      "redacted_secrets_count": 0,
+      "duration_ms": 40
+    },
+    {
+      "filename": "nas-appliance-x86_64.bin",
+      "firmware_id": "e828c8eb-e1f3-48bf-a80b-ac9901e06413",
+      "architecture": "x86_64",
+      "container_format": "gzip",
+      "detected_filesystems": [
+        "cpio"
+      ],
+      "total_files": 4,
+      "elf_count": 1,
+      "total_findings": 5,
+      "redacted_secrets_count": 2,
+      "duration_ms": 36
+    }
+  ]
+}

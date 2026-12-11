@@ -1,0 +1,12 @@
+# Design Decisions, Trade-Offs & Known Limitations
+
+## 1. Key Design Decisions & Trade-Offs
+- **Zero-Dependency Control Plane + Native SQLite**: Using Node.js 26 built-in `node:http`, `node:sqlite`, `node:zlib`, `node:crypto`, and `node:worker_threads` eliminates supply-chain install latency and runs identically across Windows and Linux hosts while preserving full relational persistence, AES-256-GCM vaulting, and Worker-level quota isolation.
+- **Hybrid Emulation Architecture**: Full-system emulation of arbitrary proprietary SoC peripherals (MMIO, flash controllers, custom kernel modules) is an open research problem. FirmwareX leads with deterministic user-mode sandbox emulation + NVRAM stubs + virtual service endpoints (`HTTP`, `UPnP`, `MQTT`) and pairs it with Docker/QEMU/Python reference worker definitions (`docker/`, `python-worker/`) for Linux deployments.
+- **Bounded Symbolic & Taint Execution**: Path explosion is mitigated with configurable `maxStates`, `maxDepth`, and `maxTimeMs` budgets plus state-merging per `(basic_block, taint_flag)`. Truncated runs explicitly set `incomplete: true` rather than failing silently.
+
+## 2. Known Limitations
+1. **Encrypted / Vendor-Obfuscated Firmware Containers**: Firmware images encrypted with undisclosed vendor keys exhibit uniformly high entropy (~7.9–8.0 bits/byte) across the payload and cannot be carved without the decryption key; the unpacker flags these via the entropy profile rather than claiming extraction.
+2. **Native SquashFS / UBIFS / JFFS2 Block Decompression**: The built-in JavaScript unpacker parses SquashFS, CramFS, UBIFS, JFFS2, uImage, and TRX headers/superblocks and extracts `cpio`, `tar`, `gzip`, `zlib`, and `zstd` streams natively; full LZMA/XZ SquashFS inode-tree decompression requires `unsquashfs` / `binwalk` inside the Linux worker container (`docker/Dockerfile.worker`).
+3. **Architecture Disassembly Depth**: The built-in CFG builder anchors basic blocks to ELF `.text` virtual addresses, symbol tables, and dangerous import call sites; deep multi-function indirect-call recovery and SMT constraint solving require coupling the Linux worker with `angr` / headless Ghidra.
+4. **Windows Host vs. Linux Kernel Isolation**: `seccomp` and `iptables` network namespaces apply inside the Linux Docker worker container; on standalone Windows hosts, containment relies on Node `worker_threads` V8 heap limits, wall-clock termination, and the runtime `assertSandboxNetworkAllowed` egress guard.

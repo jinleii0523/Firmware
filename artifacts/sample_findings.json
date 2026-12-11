@@ -1,0 +1,539 @@
+[
+  {
+    "vulnerability_id": "b93a2aba-1366-4b77-a5f5-edc5e0eeac7e",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/bin/httpd",
+    "architecture": "MIPS",
+    "category": "missing_mitigation",
+    "cwe": "CWE-693",
+    "address": "0x00401000",
+    "sink": null,
+    "source": null,
+    "tainted_path": [],
+    "crash_state": {
+      "fault_address": null,
+      "registers": null,
+      "overflow_offset": null,
+      "stack_hash": null
+    },
+    "risk_rating": "medium",
+    "confidence": "confirmed",
+    "evidence_ref": "ev-492e45b40a0d",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.184Z"
+  },
+  {
+    "vulnerability_id": "99a875d1-c34c-4e78-b090-1d153afb84c9",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/usr/sbin/miniupnpd",
+    "architecture": "MIPS",
+    "category": "missing_mitigation",
+    "cwe": "CWE-693",
+    "address": "0x00401000",
+    "sink": null,
+    "source": null,
+    "tainted_path": [],
+    "crash_state": {
+      "fault_address": null,
+      "registers": null,
+      "overflow_offset": null,
+      "stack_hash": null
+    },
+    "risk_rating": "high",
+    "confidence": "confirmed",
+    "evidence_ref": "ev-910819b97205",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.185Z"
+  },
+  {
+    "vulnerability_id": "a498ea4e-88a6-48da-862b-56bce506d271",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/bin/busybox",
+    "architecture": "MIPS",
+    "category": "memory_corruption",
+    "cwe": "CWE-134",
+    "address": "0x00401068",
+    "sink": "printf",
+    "source": "http_param:host",
+    "tainted_path": [
+      "0x00401000",
+      "0x0040101c",
+      "0x00401048",
+      "0x00401068"
+    ],
+    "crash_state": {
+      "fault_address": null,
+      "registers": {
+        "pc": "0x00401068",
+        "ra": "0x41414141",
+        "sp": "0x7fffed40",
+        "fp": "0x41414141",
+        "a0": "0x7fffed68",
+        "a1": "0x41414141",
+        "v0": "0x00000001"
+      },
+      "overflow_offset": null,
+      "stack_hash": "eb48af6f9a6c8106"
+    },
+    "risk_rating": "medium",
+    "confidence": "probable",
+    "evidence_ref": "ev-54afbdd36747",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.245Z"
+  },
+  {
+    "vulnerability_id": "f8850880-e062-4040-9121-5e1bab37de80",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/bin/busybox",
+    "architecture": "MIPS",
+    "category": "memory_corruption",
+    "cwe": "CWE-134",
+    "address": "0x00401068",
+    "sink": "printf",
+    "source": "http_param:host",
+    "tainted_path": [
+      "0x00401000",
+      "0x0040101c",
+      "0x00401048",
+      "0x00401068"
+    ],
+    "crash_state": {
+      "fault_address": null,
+      "registers": {
+        "pc": "0x00401068",
+        "ra": "0x41414141",
+        "sp": "0x7fffed40",
+        "fp": "0x41414141",
+        "a0": "0x7fffed68",
+        "a1": "0x41414141",
+        "v0": "0x00000001"
+      },
+      "overflow_offset": null,
+      "stack_hash": "eb48af6f9a6c8106"
+    },
+    "risk_rating": "medium",
+    "confidence": "probable",
+    "evidence_ref": "ev-958eb0db83ff",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.245Z"
+  },
+  {
+    "vulnerability_id": "5b7af53c-1c06-448e-ad59-cda876064064",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/bin/httpd",
+    "architecture": "MIPS",
+    "category": "memory_corruption",
+    "cwe": "CWE-120",
+    "address": "0x00401068",
+    "sink": "strcpy",
+    "source": "http_param:host",
+    "tainted_path": [
+      "0x00401000",
+      "0x0040101c",
+      "0x00401048",
+      "0x00401068"
+    ],
+    "crash_state": {
+      "fault_address": "0x41414141",
+      "registers": {
+        "pc": "0x00401068",
+        "ra": "0x41414141",
+        "sp": "0x7fffed40",
+        "fp": "0x41414141",
+        "a0": "0x7fffed68",
+        "a1": "0x41414141",
+        "v0": "0x00000001"
+      },
+      "overflow_offset": 136,
+      "stack_hash": "e7e1ed39285e1b1b"
+    },
+    "risk_rating": "critical",
+    "confidence": "confirmed",
+    "evidence_ref": "ev-f25f6c916431",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.246Z"
+  },
+  {
+    "vulnerability_id": "7313604f-e98c-4c6a-b939-0b367ac76a48",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/bin/httpd",
+    "architecture": "MIPS",
+    "category": "command_injection",
+    "cwe": "CWE-78",
+    "address": "0x004011a8",
+    "sink": "system",
+    "source": "http_param:host",
+    "tainted_path": [
+      "0x00401140",
+      "0x0040115c",
+      "0x00401188",
+      "0x004011a8"
+    ],
+    "crash_state": {
+      "fault_address": null,
+      "registers": {
+        "pc": "0x004011a8",
+        "ra": "0x41414141",
+        "sp": "0x7fffed40",
+        "fp": "0x41414141",
+        "a0": "0x7fffed68",
+        "a1": "0x41414141",
+        "v0": "0x00000001"
+      },
+      "overflow_offset": null,
+      "stack_hash": "090009de7a1b1d2a"
+    },
+    "risk_rating": "critical",
+    "confidence": "confirmed",
+    "evidence_ref": "ev-efd52854096e",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.246Z"
+  },
+  {
+    "vulnerability_id": "41b2288e-3326-4266-8cfb-8c1ba7184f0e",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/usr/sbin/miniupnpd",
+    "architecture": "MIPS",
+    "category": "memory_corruption",
+    "cwe": "CWE-121",
+    "address": "0x00401068",
+    "sink": "sprintf",
+    "source": "upnp_soap:NewInternalClient",
+    "tainted_path": [
+      "0x00401000",
+      "0x0040101c",
+      "0x00401048",
+      "0x00401068"
+    ],
+    "crash_state": {
+      "fault_address": "0x41414141",
+      "registers": {
+        "pc": "0x00401068",
+        "ra": "0x41414141",
+        "sp": "0x7fffed40",
+        "fp": "0x41414141",
+        "a0": "0x7fffed68",
+        "a1": "0x41414141",
+        "v0": "0x00000001"
+      },
+      "overflow_offset": 144,
+      "stack_hash": "0e57778b533fbedb"
+    },
+    "risk_rating": "high",
+    "confidence": "confirmed",
+    "evidence_ref": "ev-efe6c7b6657a",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.246Z"
+  },
+  {
+    "vulnerability_id": "d9d7aee7-6b9d-484b-a97d-1a2b8f35eae1",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/bin/httpd",
+    "architecture": "MIPS",
+    "category": "memory_corruption",
+    "cwe": "CWE-120",
+    "address": "0x00401084",
+    "sink": "strcpy",
+    "source": "http_param:host",
+    "tainted_path": [
+      "0x0040101c",
+      "0x00401048",
+      "0x00401084"
+    ],
+    "crash_state": {
+      "fault_address": "0x41414141",
+      "registers": {
+        "pc": "0x00401084",
+        "sp": "0x7fffed40",
+        "r_fault": "0x41414141"
+      },
+      "overflow_offset": 128,
+      "stack_hash": "2bc3f3e2c15645a5"
+    },
+    "risk_rating": "critical",
+    "confidence": "confirmed",
+    "evidence_ref": "ev-139b3f67397e",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.248Z"
+  },
+  {
+    "vulnerability_id": "d581f817-1e2c-4f5c-ab8f-14d99e1553f8",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/usr/sbin/miniupnpd",
+    "architecture": "MIPS",
+    "category": "memory_corruption",
+    "cwe": "CWE-121",
+    "address": "0x00401084",
+    "sink": "sprintf",
+    "source": "upnp_param:NewInternalClient",
+    "tainted_path": [
+      "0x0040101c",
+      "0x00401048",
+      "0x00401084"
+    ],
+    "crash_state": {
+      "fault_address": "0x41414141",
+      "registers": {
+        "pc": "0x00401084",
+        "sp": "0x7fffed40",
+        "r_fault": "0x41414141"
+      },
+      "overflow_offset": 128,
+      "stack_hash": "d4fb51ca9df4feb2"
+    },
+    "risk_rating": "critical",
+    "confidence": "confirmed",
+    "evidence_ref": "ev-83d686596cac",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.248Z"
+  },
+  {
+    "vulnerability_id": "56877fa5-9966-4b0b-897d-5a5875d4268e",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/bin/httpd",
+    "architecture": "MIPS",
+    "category": "weak_crypto",
+    "cwe": "CWE-328",
+    "address": "0x0040221d",
+    "sink": "MD5_Init",
+    "source": "elf_symbol_or_rodata",
+    "tainted_path": [],
+    "crash_state": {
+      "fault_address": null,
+      "registers": null,
+      "overflow_offset": null,
+      "stack_hash": null
+    },
+    "risk_rating": "medium",
+    "confidence": "probable",
+    "evidence_ref": "ev-97654b505b78",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.251Z"
+  },
+  {
+    "vulnerability_id": "47afaa32-f355-4d55-a048-626f74dce18c",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/etc/config.ini",
+    "architecture": "MIPS",
+    "category": "hardcoded_secret",
+    "cwe": "CWE-259",
+    "address": null,
+    "sink": null,
+    "source": "rootfs_config",
+    "tainted_path": [],
+    "crash_state": {
+      "fault_address": null,
+      "registers": null,
+      "overflow_offset": null,
+      "stack_hash": null
+    },
+    "risk_rating": "high",
+    "confidence": "confirmed",
+    "evidence_ref": "sec-50e72eebfb01",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.253Z"
+  },
+  {
+    "vulnerability_id": "6508d971-82ae-4c7e-96d3-c8ca4ab8dd34",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/etc/config.ini",
+    "architecture": "MIPS",
+    "category": "hardcoded_secret",
+    "cwe": "CWE-798",
+    "address": null,
+    "sink": null,
+    "source": "rootfs_config",
+    "tainted_path": [],
+    "crash_state": {
+      "fault_address": null,
+      "registers": null,
+      "overflow_offset": null,
+      "stack_hash": null
+    },
+    "risk_rating": "high",
+    "confidence": "confirmed",
+    "evidence_ref": "sec-cd884a6ffe46",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.253Z"
+  },
+  {
+    "vulnerability_id": "2f7ca75b-30e8-407c-97d3-b4b15ba92d5a",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/etc/config.ini",
+    "architecture": "MIPS",
+    "category": "hardcoded_secret",
+    "cwe": "CWE-798",
+    "address": null,
+    "sink": null,
+    "source": null,
+    "tainted_path": [],
+    "crash_state": {
+      "fault_address": null,
+      "registers": null,
+      "overflow_offset": null,
+      "stack_hash": null
+    },
+    "risk_rating": "medium",
+    "confidence": "heuristic",
+    "evidence_ref": "sec-dc245cc37bcf",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.254Z"
+  },
+  {
+    "vulnerability_id": "2bb7cb51-32a2-4e09-8ebb-7a2f09cb4ad3",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/etc/config.ini",
+    "architecture": "MIPS",
+    "category": "hardcoded_secret",
+    "cwe": "CWE-798",
+    "address": null,
+    "sink": null,
+    "source": null,
+    "tainted_path": [],
+    "crash_state": {
+      "fault_address": null,
+      "registers": null,
+      "overflow_offset": null,
+      "stack_hash": null
+    },
+    "risk_rating": "medium",
+    "confidence": "heuristic",
+    "evidence_ref": "sec-17ff4e995c10",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.254Z"
+  },
+  {
+    "vulnerability_id": "9a90d7b7-62ff-4ea9-a823-591116436110",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/etc/config.ini",
+    "architecture": "MIPS",
+    "category": "weak_crypto",
+    "cwe": "CWE-327",
+    "address": null,
+    "sink": "cipher=RC4",
+    "source": "config_directive",
+    "tainted_path": [],
+    "crash_state": {
+      "fault_address": null,
+      "registers": null,
+      "overflow_offset": null,
+      "stack_hash": null
+    },
+    "risk_rating": "high",
+    "confidence": "probable",
+    "evidence_ref": "ev-070e4d1798c2",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.254Z"
+  },
+  {
+    "vulnerability_id": "955334fa-1191-4de3-beff-6bd7342ab837",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/etc/device.key",
+    "architecture": "MIPS",
+    "category": "hardcoded_secret",
+    "cwe": "CWE-321",
+    "address": null,
+    "sink": null,
+    "source": "rootfs_config",
+    "tainted_path": [],
+    "crash_state": {
+      "fault_address": null,
+      "registers": null,
+      "overflow_offset": null,
+      "stack_hash": null
+    },
+    "risk_rating": "critical",
+    "confidence": "confirmed",
+    "evidence_ref": "sec-5c0bc676c4c4",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.254Z"
+  },
+  {
+    "vulnerability_id": "7c545a96-7f23-41f2-a329-ccb1a1883963",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/etc/ota.conf",
+    "architecture": "MIPS",
+    "category": "missing_mitigation",
+    "cwe": "CWE-1277",
+    "address": null,
+    "sink": null,
+    "source": "ota_config",
+    "tainted_path": [],
+    "crash_state": {
+      "fault_address": null,
+      "registers": null,
+      "overflow_offset": null,
+      "stack_hash": null
+    },
+    "risk_rating": "high",
+    "confidence": "confirmed",
+    "evidence_ref": "ev-30fa1c84af00",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.255Z"
+  },
+  {
+    "vulnerability_id": "722f02fa-732c-4b83-9e09-2340ab4f8377",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/etc/shadow",
+    "architecture": "MIPS",
+    "category": "hardcoded_secret",
+    "cwe": "CWE-798",
+    "address": null,
+    "sink": null,
+    "source": "rootfs_config",
+    "tainted_path": [],
+    "crash_state": {
+      "fault_address": null,
+      "registers": null,
+      "overflow_offset": null,
+      "stack_hash": null
+    },
+    "risk_rating": "high",
+    "confidence": "confirmed",
+    "evidence_ref": "sec-25ce40a7a20a",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.255Z"
+  },
+  {
+    "vulnerability_id": "f57928bf-05d5-437e-ac91-a2e625c1957b",
+    "firmware_id": "c03d25f9-78c7-4f8c-9756-352b43c6bfbb",
+    "binary": "/bin/httpd",
+    "architecture": "MIPS",
+    "category": "weak_crypto",
+    "cwe": "CWE-328",
+    "address": null,
+    "sink": "MD5_Init",
+    "source": "elf_import",
+    "tainted_path": [],
+    "crash_state": {
+      "fault_address": null,
+      "registers": null,
+      "overflow_offset": null,
+      "stack_hash": null
+    },
+    "risk_rating": "medium",
+    "confidence": "confirmed",
+    "evidence_ref": "ev-97002b115b50",
+    "redacted": true,
+    "status": "new",
+    "detected_at": "2026-12-10T20:38:00.255Z"
+  }
+]

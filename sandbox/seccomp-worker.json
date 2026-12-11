@@ -1,0 +1,21 @@
+{
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "architectures": ["SCMP_ACT_ARCH_X86_64", "SCMP_ACT_ARCH_AARCH64"],
+  "syscalls": [
+    {
+      "names": [
+        "read", "write", "openat", "close", "fstat", "lstat", "stat",
+        "mmap", "mprotect", "munmap", "brk", "rt_sigaction", "rt_sigprocmask",
+        "clone", "execve", "exit", "exit_group", "wait4", "futex", "getpid",
+        "getuid", "getgid", "socket", "bind", "listen", "accept", "sendto", "recvfrom",
+        "clock_gettime", "nanosleep", "getrandom"
+      ],
+      "action": "SCMP_ACT_ALLOW"
+    },
+    {
+      "names": ["ptrace", "kexec_load", "mount", "umount2", "reboot", "setns", "unshare"],
+      "action": "SCMP_ACT_ERRNO",
+      "comment": "Deny host/namespace escape syscalls inside analysis worker (SC-1.3)"
+    }
+  ]
+}

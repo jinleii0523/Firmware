@@ -1,0 +1,47 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - FIRMWAREX_HOST=0.0.0.0
+      - FIRMWAREX_PORT=8080
+      - FIRMWAREX_MAX_WALL_MS=120000
+      - FIRMWAREX_MAX_HEAP_MB=256
+    volumes:
+      - firmwarex_data:/app/data
+    networks:
+      - control_net
+
+  worker-sandbox:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.worker
+    # SC-1.1 / SC-1.2: Worker runs on internal-only network with zero outbound egress
+    networks:
+      - isolated_sandbox_net
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      - seccomp:../sandbox/seccomp-worker.json
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    mem_limit: 512m
+    cpus: "1.0"
+    pids_limit: 64
+    volumes:
+      - firmwarex_data:/app/data
+
+networks:
+  control_net:
+    driver: bridge
+  isolated_sandbox_net:
+    driver: bridge
+    internal: true  # Non-routed: prevents any egress outside sandbox
+
+volumes:
+  firmwarex_data:

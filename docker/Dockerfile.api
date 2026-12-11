@@ -1,0 +1,11 @@
+FROM node:22-alpine
+WORKDIR /app
+COPY package.json ./
+COPY schemas ./schemas
+COPY src ./src
+COPY public ./public
+COPY fixtures ./fixtures
+RUN addgroup -S firmwarex && adduser -S firmwarex -G firmwarex && mkdir -p /app/data && chown -R firmwarex:firmwarex /app
+USER firmwarex
+EXPOSE 8080
+CMD ["node", "src/server.js"]
